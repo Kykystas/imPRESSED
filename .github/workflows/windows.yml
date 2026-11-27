@@ -1,0 +1,35 @@
+﻿name: Windows build and tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build portable application
+        shell: powershell
+        run: .\build.ps1
+      - name: Check translations
+        shell: powershell
+        run: .\localization-tests.ps1
+      - name: Core checks
+        shell: powershell
+        run: .\test.ps1
+      - name: Regression checks
+        shell: powershell
+        run: .\regressions.ps1
+      - name: Batch checks
+        shell: powershell
+        run: .\batch-tests.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imPRESSED-Windows-x64
+          path: release/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-logs
+          path: checks/*.txt

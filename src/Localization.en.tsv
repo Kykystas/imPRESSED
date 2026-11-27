@@ -1,0 +1,235 @@
+ · Близко к перегрузке	 · Near clipping
+ · Готово: 	 · Done: 
+ · Запас уровня есть	 · Headroom available
+ · Обработка 	 · Processing time 
+ · Ошибок: 	 · Errors: 
+ · Перегрузка до ограничителя	 · Clipping before limiter
+ · Прослушивание: только дорожка 	 · Monitoring track 
+ · Сохранено: 	 · Saved: 
+ (экспорт: выбранная смесь)	 (export: selected mix)
+ в предпросмотре	 in preview
+ кадров/с	 fps
+ кбит/с	 kbps
+ МБ	 MB
+Поворот:	Rotation:
+ Сохранена предыдущая дорожка.	 The previous track was kept.
+: не видео	: not a video
+: путь не найден	: path not found
+: ссылка на папку пропущена	: linked folder skipped
+. Готовые файлы сохранены; можно продолжить очередь.	. Completed files are kept; you can resume the queue.
+. Нажмите «Сжать очередь».	. Click “Compress queue”.
+. Результат проверен и сохранён.	. The result was verified and saved.
+. Экспорт использует выбранную смесь.	. Export uses the selected mix.
+Для просмотра создана совместимая копия с учётом поворота. Экспорт читает исходный файл.	A playback copy with corrected rotation was created. Export reads the original file.
+▶ Воспроизвести	▶ Play
+Актуальна	Up to date
+Анализ видео…	Analyzing video…
+Без звука	No audio
+Битрейт, кбит/с · 0 = качество	Bitrate, kbps · 0 = quality
+Битрейт: целое число от 0 до 200000.	Bitrate must be an integer from 0 to 200000.
+больше	larger
+Быстрая обрезка отменена.	Lossless cut canceled.
+Бюджет размера должен учитывать все звуковые дорожки.	The size budget must include all audio tracks.
+В очереди:	Queued:
+В очереди	Queued
+Введите время в пределах видео	Enter a time within the video
+Введите время от 00:00.000 до конца видео	Enter a time between 00:00.000 and the end
+Введите допустимое имя файла MP4.	Enter a valid MP4 filename.
+Введите лимит 0,1–10000 МБ и полный путь к папке результатов.	Enter a limit from 0.1 to 10000 MB and a full output folder path.
+Введите лимит от 0,1 до 10000 МБ.	Enter a limit from 0.1 to 10000 MB.
+Введите лимит	Enter a limit
+Видео с неквадратными пикселями пока не поддерживается.	Video with non-square pixels is not supported yet.
+Все файлы	All files
+Видео	Video
+Включая вложенные папки	Include subfolders
+Включить звук	Unmute
+Восстановление проигрывателя…	Recovering playback…
+Все исходные дорожки	All source tracks
+Вторая дорожка	Second track
+Выберите новое имя файла.	Choose a new filename.
+Выберите папку результатов.	Choose an output folder.
+Выберите существующую папку.	Choose an existing folder.
+Выбранная дорожка и громкость применяются в пробе и экспорте.	The selected track and volume apply to the sample and export.
+Выбрано:	Selected:
+Выключить звук	Mute
+Высокое	High
+Готово к открытию файла	Ready to open a file
+Готово. Выберите отрезок, параметры и имя результата.	Ready. Choose a range, settings and output filename.
+Готово	Done
+Границы по ключевым кадрам	Keyframe boundaries
+Границы расширены до ключевых кадров. Видео и все исходные звуковые дорожки сохраняются без перекодирования. Громкость, смешивание и выбранное разрешение здесь не применяются.	The range is expanded to keyframes. Video and all source audio tracks are copied without re-encoding. Volume, mixing and resolution settings do not apply here.
+Громкость второй дорожки, %	Second track volume, %
+Громкость изменена. Проверьте уровень фрагмента.	Volume changed. Check the segment level.
+Громкость первой дорожки, %	First track volume, %
+Громкость: от 0 до 200%.	Volume must be between 0 and 200%.
+Две дорожки объединены. Громкость применяется в пробе и экспорте.	Two tracks mixed. Volume applies to the sample and export.
+Для объединения выберите две разные звуковые дорожки.	Select two different audio tracks to mix.
+Добавить видео в очередь	Add videos to the queue
+Добавить видео…	Add videos…
+Добавить папку…	Add folder…
+Добавление отменено.	Adding files canceled.
+Добавлено видео:	Videos added:
+Добавьте папку или несколько видео	Add a folder or multiple videos
+Дождитесь завершения или отмените обработку.	Wait for processing to finish or cancel it.
+Дождитесь завершения текущей операции.	Wait for the current operation to finish.
+Дополнительно	Advanced
+Загрузка отменена.	Loading canceled.
+Звук в очереди	Queue audio
+Звук включён	Sound on
+Звук выключен	Sound off
+Звуковая дорожка отсутствует.	The audio track is missing.
+Звуковые дорожки	Audio tracks
+Звук	Audio
+Измерение уровня…	Measuring level…
+Измеряется пик фрагмента до ограничителя. При сжатии ограничитель защищает от перегрузки.	Measures the segment peak before the limiter. The limiter protects against clipping during compression.
+Имя должно заканчиваться на .mp4.	The filename must end with .mp4.
+Имя результата	Output filename
+Исправьте параметры перед сохранением	Fix the settings before saving
+Исправьте параметры	Fix the settings
+Исходная	Source FPS
+Кадр недоступен:	Frame unavailable:
+Каждое видео целиком, отдельно до указанного размера. Файлы обрабатываются по очереди; обрезка и громкость из основного окна не применяются.	Each full video is compressed to its own size limit. Files run sequentially; trim and volume settings from the main window do not apply.
+Качество	Quality
+Компактное	Compact
+Конец должен быть позже начала минимум на 0,1 с	The end must be at least 0.1 s after the start
+Конец здесь	Set end here
+Конец	End
+КОНЕЦ	END
+Начало	Start
+Лимит на каждый файл, МБ	Size limit per file, MB
+Лимит на файл, МБ	Limit per file, MB
+Лимит размера	Size limit
+Лимит слишком мал для этого отрезка. Увеличьте его или сократите видео.	The limit is too small for this range. Increase it or shorten the video.
+Лимит, МБ · 1 МБ = 1 000 000 байт	Limit, MB · 1 MB = 1 000 000 bytes
+Лимит: от 0,1 до 10000 МБ.	Limit must be between 0.1 and 10000 MB.
+Мелкие детали станут менее чёткими. Сократите отрезок для лучшего качества.	Fine details will be less clear. Shorten the range for better quality.
+Меньше	Under
+меньше	smaller
+Миниатюры недоступны:	Thumbnails unavailable:
+Настройки изменены. Обновите пробу.	Settings changed. Refresh the sample.
+Настройки изменены. Обновите пробу	Settings changed. Refresh the sample
+Начало здесь	Set start here
+НАЧАЛО	START
+Не найдено поддерживаемое видео.	No supported video stream was found.
+Не удалось добавить видео:	Could not add videos:
+Не удалось измерить уровень звука.	Could not measure the audio level.
+Не удалось обработать очередь:	Could not process the queue:
+Не удалось подготовить выбранную звуковую дорожку.	Could not prepare the selected audio track.
+Не удалось подготовить правильную ориентацию для просмотра.	Could not prepare the correct playback orientation.
+Не удалось сохранить все звуковые дорожки.	Could not preserve all audio tracks.
+Не удалось сохранить настройки:	Could not save settings:
+Не удалось уложиться в лимит после трёх попыток.	Could not meet the size limit after three attempts.
+Недостаточно места.	Not enough free disk space.
+Некорректная позиция	Invalid position
+Нет звуковой дорожки	No audio track
+Новых видео не найдено. Повторы не добавляются.	No new videos found. Duplicate paths are not added.
+Обновить пробу · 4 с	Refresh sample · 4 s
+Обработка не завершена. Проверьте файл, доступ и свободное место. Подробности в журнале.	Processing failed. Check the file, permissions and free space. See the log for details.
+Обработка отменена. Можно запустить снова.	Processing canceled. You can start again.
+Обрезать без сжатия…	Lossless cut…
+Обрезка без сжатия завершена	Lossless cut completed
+Обрезка без сжатия превышает выбранный лимит. Используйте сжатие или сократите отрезок.	The lossless cut exceeds the size limit. Compress it or select a shorter range.
+Обрезка без сжатия	Lossless cut
+Ожидается около	Expected about
+Около	About
+Оригинал	Original
+Остановить	Stop
+Остановка… Дождитесь завершения и закройте окно.	Stopping… Wait for completion, then close the window.
+Откройте видео — здесь появятся кадры	Open a video to see its frames here
+Откройте видео	Open a video
+Открыть другое видео	Open another video
+Открыть журнал	Open log
+Открыть файл	Open file
+Отмена… Дождитесь завершения и закройте окно.	Canceling… Wait for completion, then close the window.
+Отмена	Cancel
+Отменено	Canceled
+Отменить обработку	Cancel processing
+оцените по пробам	estimate using samples
+Оценить размер	Estimate size
+Оценка готова.	Estimate ready.
+Оценка размера приблизительная; строгий лимит проверяется после экспорта.	Size estimates are approximate; the strict limit is checked after export.
+Очередь видео	Video queue
+Очередь завершена	Queue completed
+Очередь остановлена	Queue stopped
+Очередь пуста	Queue is empty
+Очистить очередь	Clear queue
+Ошибка воспроизведения. Этот формат не поддерживается проигрывателем Windows.	Playback error. Windows playback does not support this format.
+Ошибка подготовки звука:	Audio preparation error:
+Ошибка:	Error:
+Папка для сжатых видео	Folder for compressed videos
+Папка для сохранения видео	Video output folder
+Папка результатов	Output folder
+Папка с исходными видео	Source video folder
+Папка файла	Show in folder
+Папка:	Folder:
+Папка…	Browse…
+Параметры готовы. Добавьте видео или запустите очередь.	Settings ready. Add videos or start the queue.
+Первая дорожка	First track
+Переключает только звук предпросмотра. Звук сохранённого видео не меняется.	Changes preview audio only. Exported audio is not affected.
+По качеству	Quality mode
+По трём пробам:	Based on three samples:
+Подготовка выбранной звуковой дорожки…	Preparing the selected audio track…
+Подготовка звука отменена. Сохранена предыдущая дорожка.	Audio preparation canceled. The previous track was kept.
+Подготовка пробы…	Preparing sample…
+Подготовка проигрывателя…	Preparing playback…
+Поддерживается до 64 звуковых дорожек.	Up to 64 audio tracks are supported.
+Поиск видео…	Finding videos…
+Поиск ключевых кадров…	Finding keyframes…
+После сжатия	Compressed
+Последний результат · Исходник (весь):	Last result · Full original:
+Файл:	File:
+Проба готова. Сравнивайте оригинал и результат.	Sample ready. Compare the original and the result.
+Проба ещё не создана	No sample yet
+Пробел: пауза · ← →: 1 с · Shift + ← →: 5 с · Home / End: края	Space: pause · ← →: 1 s · Shift + ← →: 5 s · Home / End: edges
+Проверить уровень · 4 с	Check level · 4 s
+Проверка быстрой обрезки не пройдена.	Lossless cut verification failed.
+Проверка длительности не пройдена.	Duration verification failed.
+Проверка результата	Verifying result
+Проверка	Verification
+Проверьте границы обрезки.	Check the trim boundaries.
+Проверьте начало и конец отрезка.	Check the start and end times.
+Проверьте уровень с выбранными настройками	Check the level with these settings
+Прогресс	Progress
+Пропущено путей:	Skipped paths:
+Прослушивание не меняет экспорт. 100% в смеси = половина исходного уровня дорожки.	Monitoring does not affect export. 100% in a mix = half the source track amplitude.
+Прослушивание только дорожки	Monitoring track
+Просмотр готов.	Playback ready.
+Проход 1 из 2	Pass 1 of 2
+Проход 2 из 2	Pass 2 of 2
+Проход 1	Pass 1
+Проход 2	Pass 2
+Размер зависит от движения	Size depends on motion
+Размер:	Size:
+Разрешение	Resolution
+Режим	Mode
+Результат	Result
+Сбросить обрезку	Reset trim
+Свойства файла	File details
+Сжатие завершено	Compression completed
+Сжатие папки и файлов	Folder and file compression
+Сжатие	Compression
+Сжатые видео	Compressed videos
+Сжать и сохранить	Compress and save
+Сжать очередь	Compress queue
+Сжать папку / несколько видео	Compress a folder / multiple videos
+Сжать папку / файлы…	Compress folder / files…
+Смесь	Mix
+Смешать первые две	Mix the first two
+Состояние	Status
+Сохранение без перекодирования…	Saving without re-encoding…
+Сохранить фрагмент	Save cut
+Среднее	Medium
+тишина	silence
+Только 1	Solo 1
+Только 2	Solo 2
+Убрать выбранные	Remove selected
+Укажите полный путь к папке результатов.	Enter a full output folder path.
+Уровень не измерен:	Level not measured:
+Уровень фрагмента ещё не проверен	Segment level has not been checked
+Файл уже существует. Измените имя.	The file already exists. Change its name.
+Частота кадров	Frame rate
+Шкала в координатах исходного видео. Красные ручки задают обрезку, светлая линия задаёт позицию.	Timeline uses original video time. Red handles set the trim range; the light line marks the position.
+Шкала видео	Video timeline
+Щелчок — перемотка. Красные ручки — обрезка. Стрелки — перемотка, Shift — шаг 5 секунд.	Click to seek. Red handles trim. Arrow keys seek; Shift changes the step to 5 seconds.
+HDR пока не поддерживается. Преобразуйте видео в SDR.	HDR is not supported yet. Convert the video to SDR.
+Ⅱ Пауза	Ⅱ Pause
