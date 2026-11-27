@@ -1,8 +1,12 @@
 # imPRESSED
+Vibecoded by Kykystas
 
 [Русский](README.ru.md)
 
 Local video compression for Windows 10/11. Compress to a chosen size, trim clips and mix two audio tracks. Includes a folder queue and RU / EN interface.
+
+Special usage - the program estimates the sizes and compresses your video with the best resolution, but limits it to be the desired size.
+Best usage - compress videos for 20mb limit or for Sigame Question Packs
 
 ## Download
 
