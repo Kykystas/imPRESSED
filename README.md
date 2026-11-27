@@ -21,5 +21,3 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 Requires .NET Framework 4.8. The build downloads and verifies FFmpeg. Windows N also needs the Media Feature Pack. See [testing](TESTING.md) and [dependencies](DEPENDENCIES.md).
 
 MIT © 2026 Kykystas. Bundled FFmpeg has its own [license](THIRD-PARTY-NOTICES.md).
-
-Vibecoded by Kykystas
