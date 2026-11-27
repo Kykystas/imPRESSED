@@ -1,5 +1,6 @@
 ﻿param([string]$Output='release',[string]$FFmpegArchive)
 $ErrorActionPreference='Stop'
+$ProgressPreference='SilentlyContinue'
 $framework='C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 $hash='60F467265B1E312373DBCD92200C2618A74850F98D3D078E94296BB3FA2047BA'
 if(!$FFmpegArchive){
