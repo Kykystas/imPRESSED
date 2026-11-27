@@ -233,3 +233,6 @@
 Щелчок — перемотка. Красные ручки — обрезка. Стрелки — перемотка, Shift — шаг 5 секунд.	Click to seek. Red handles trim. Arrow keys seek; Shift changes the step to 5 seconds.
 HDR пока не поддерживается. Преобразуйте видео в SDR.	HDR is not supported yet. Convert the video to SDR.
 Ⅱ Пауза	Ⅱ Pause
+Сжатие звука · AAC	Audio compression · AAC
+Меньше битрейт — меньше размер. В режиме лимита размер делится между видео и звуком.	Lower bitrate means smaller audio. In size limit mode, video and audio share the budget.
+Выберите битрейт звука от 64 до 320 кбит/с.	Select an audio bitrate from 64 to 320 kbps.

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
@@ -17,6 +17,8 @@ class BatchWindow:Window
     readonly ObservableCollection<BatchItem> items=new ObservableCollection<BatchItem>();
     readonly TextBox limit=new TextBox(),folder=new TextBox();
     readonly ComboBox audio=new ComboBox();
+    readonly ComboBox audioBitrate=new ComboBox();
+    static readonly int[] AudioRates={64,96,128,192,256,320};
     readonly CheckBox recursive=new CheckBox{Content="Включая вложенные папки",IsChecked=true,Foreground=AppTheme.Ink,Margin=new Thickness(5,8,5,8)};
     readonly TextBlock status=Label("Добавьте папку или несколько видео"),count=Label("Очередь пуста"),issues=Label("");
     readonly ProgressBar progress=new ProgressBar{Height=6,Maximum=100,Margin=new Thickness(0,7,0,0)};
@@ -32,7 +34,7 @@ class BatchWindow:Window
         var b=new Button{Content=text,Margin=new Thickness(0,0,8,0),Padding=new Thickness(12,8,12,8)};Id(b,id);
         b.Click+=(s,e)=>{try{action();}catch(Exception ex){status.Text="Ошибка: "+ex.Message;}};return b;
     }
-    public BatchWindow(Window owner,IEnumerable<string> initial,long limitBytes,string outputFolder)
+    public BatchWindow(Window owner,IEnumerable<string> initial,long limitBytes,string outputFolder,int audioRate=96)
     {
         Owner=owner;Title="Сжатие папки и файлов";Width=1120;Height=780;MinWidth=850;MinHeight=650;
         WindowStartupLocation=WindowStartupLocation.CenterOwner;Background=AppTheme.Background;Foreground=AppTheme.Ink;FontFamily=owner.FontFamily;FontSize=13;Resources=owner.Resources;AppTheme.DarkTitle(this);
@@ -47,7 +49,9 @@ class BatchWindow:Window
         var sizeField=Field("Лимит на файл, МБ",limit);sizeField.Margin=new Thickness(0,0,14,0);settings.Children.Add(sizeField);
         var destination=new DockPanel();destinationButton=Button("Папка…","BatchChooseDestination",ChooseDestination);destinationButton.Margin=new Thickness(8,0,0,0);DockPanel.SetDock(destinationButton,Dock.Right);destination.Children.Add(destinationButton);destination.Children.Add(folder);
         var destinationField=Field("Папка результатов",destination);destinationField.Margin=new Thickness(0,0,14,0);Grid.SetColumn(destinationField,1);settings.Children.Add(destinationField);
-        var audioField=Field("Звук",audio);Grid.SetColumn(audioField,2);settings.Children.Add(audioField);top.Children.Add(settings);
+        var audioField=new StackPanel();audioField.Children.Add(Field("Звук",audio));
+        foreach(int rate in AudioRates)audioBitrate.Items.Add(rate+" кбит/с");audioBitrate.SelectedIndex=Array.IndexOf(AudioRates,audioRate);Id(audioBitrate,"BatchAudioBitrate","Сжатие звука · AAC");
+        audioField.Children.Add(Field("Сжатие звука · AAC",audioBitrate));Grid.SetColumn(audioField,2);settings.Children.Add(audioField);top.Children.Add(settings);
         var sources=new WrapPanel{Margin=new Thickness(0,14,0,10)};
         filesButton=Button("Добавить видео…","BatchAddFiles",ChooseFiles);folderButton=Button("Добавить папку…","BatchAddFolder",ChooseFolder);removeButton=Button("Убрать выбранные","BatchRemove",()=>{foreach(var row in grid.SelectedItems.Cast<BatchItem>().ToArray())items.Remove(row);Refresh();});clearButton=Button("Очистить очередь","BatchClear",()=>{items.Clear();Refresh();});
         sources.Children.Add(filesButton);sources.Children.Add(folderButton);sources.Children.Add(recursive);sources.Children.Add(removeButton);sources.Children.Add(clearButton);top.Children.Add(sources);
@@ -59,7 +63,7 @@ class BatchWindow:Window
         cancelButton=Button("Остановить","BatchCancel",Cancel);actions.Children.Add(startButton);actions.Children.Add(cancelButton);bottom.Children.Add(actions);bottom.Children.Add(status);bottom.Children.Add(progress);
         bottom.Children.Add(new TextBlock{Text="Vibecoded by Kykystas",FontSize=11,Foreground=AppTheme.Muted,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(0,5,0,0)});
         ConfigureGrid();root.Children.Add(grid);
-        limit.TextChanged+=(s,e)=>Refresh();folder.TextChanged+=(s,e)=>Refresh();items.CollectionChanged+=(s,e)=>{if(!addingRows)Refresh();};grid.SelectionChanged+=(s,e)=>{if(!addingRows)Refresh();};
+        audio.SelectionChanged+=(s,e)=>Refresh();limit.TextChanged+=(s,e)=>Refresh();folder.TextChanged+=(s,e)=>Refresh();items.CollectionChanged+=(s,e)=>{if(!addingRows)Refresh();};grid.SelectionChanged+=(s,e)=>{if(!addingRows)Refresh();};
         AllowDrop=true;
         PreviewDragOver+=(s,e)=>{if(e.Data.GetDataPresent(DataFormats.FileDrop)){e.Effects=!Running?DragDropEffects.Copy:DragDropEffects.None;e.Handled=true;}};
         PreviewDrop+=async(s,e)=>{if(e.Data.GetDataPresent(DataFormats.FileDrop)){e.Handled=true;if(!Running)await AddPaths((string[])e.Data.GetData(DataFormats.FileDrop));}};
@@ -91,7 +95,7 @@ class BatchWindow:Window
     {
         double mb;if(!Double.TryParse(limit.Text.Replace(',','.'),NumberStyles.Float,CultureInfo.InvariantCulture,out mb)||!TimeText.Finite(mb)||mb<.1||mb>10000)throw new Exception("Лимит: от 0,1 до 10000 МБ.");
         string path=folder.Text.Trim();if(!Path.IsPathRooted(path)||File.Exists(path))throw new Exception("Укажите полный путь к папке результатов.");
-        return new BatchOptions{LimitBytes=(long)Math.Floor(mb*1000000),Folder=Path.GetFullPath(path),Audio=(BatchAudio)audio.SelectedIndex,Suffix=L.English?"_compressed":"_сжато"};
+        return new BatchOptions{LimitBytes=(long)Math.Floor(mb*1000000),Folder=Path.GetFullPath(path),Audio=(BatchAudio)audio.SelectedIndex,AudioBitrate=AudioRates[Math.Max(0,audioBitrate.SelectedIndex)],Suffix=L.English?"_compressed":"_сжато"};
     }
     void Refresh()
     {
@@ -100,6 +104,7 @@ class BatchWindow:Window
         startButton.IsEnabled=!Running&&valid&&items.Any(x=>!x.Completed);cancelButton.IsEnabled=Running;
         filesButton.IsEnabled=folderButton.IsEnabled=destinationButton.IsEnabled=clearButton.IsEnabled=limit.IsEnabled=folder.IsEnabled=audio.IsEnabled=recursive.IsEnabled=!Running;
         removeButton.IsEnabled=!Running&&grid.SelectedItems.Count>0;
+        audioBitrate.IsEnabled=!Running&&audio.SelectedIndex!=(int)BatchAudio.None;
         UpdateCount();
         if(!valid&&!Running)status.Text="Введите лимит 0,1–10000 МБ и полный путь к папке результатов.";
         else if(!Running&&status.Text.StartsWith(L.T("Введите лимит")))status.Text="Параметры готовы. Добавьте видео или запустите очередь.";
@@ -158,7 +163,7 @@ partial class PlayerWindow
         if(busy||loading||audioPending){Message("Дождитесь завершения текущей операции.");return;}
         long bytes;try{bytes=LimitBytes;}catch{bytes=(long)(preferences.LimitMB*1000000);}
         player.Pause();playing=false;openingPlay=false;RequestStill();UpdateTransport();
-        batchWindow=new BatchWindow(this,paths,bytes,Path.Combine(preferences.Folder,L.T("Сжатые видео")));batchWindow.ShowDialog();batchWindow=null;
+        batchWindow=new BatchWindow(this,paths,bytes,Path.Combine(preferences.Folder,L.T("Сжатые видео")),SelectedAudioBitrate);batchWindow.ShowDialog();batchWindow=null;
     }
     public async Task OpenInputs(string[] paths)
     {

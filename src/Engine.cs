@@ -24,7 +24,7 @@ class Plan
 {
     public long LimitBytes = 20000000;
     public double Duration;
-    public int Height,Video,Audio,Crf;
+    public int Height,Video,Audio,Crf,AudioBitrate=96;
     public double Fps;
     public bool Strict;
     public string Filter
@@ -150,14 +150,15 @@ class Engine
         if(i.Width<2||i.Height<2||!TimeText.Finite(i.Duration)||i.Duration<=0||!TimeText.Finite(i.Fps)||i.Fps<=0)throw new Exception("Не найдено поддерживаемое видео.");
         return i;
     }
-    public static Plan Make(Video i,double start,double end,bool strict,int height,int fps,int crf,int bitrate,long limitBytes=20000000,int audioTracks=-1)
+    public static Plan Make(Video i,double start,double end,bool strict,int height,int fps,int crf,int bitrate,long limitBytes=20000000,int audioTracks=-1,int audioBitrate=96)
     {
         if(!TimeText.Finite(start)||!TimeText.Finite(end)||!TimeText.Finite(i.Duration)||!TimeText.Finite(i.Fps)||i.Duration<=0||i.Fps<=0||i.Fps>1000||i.Height<2||i.Width<2||height<0||fps<0||fps>240||crf<0||crf>51||bitrate<0||bitrate>200000||start<0||end>i.Duration+.001||end-start<.1-0.000001)throw new Exception("Проверьте начало и конец отрезка.");
         if(limitBytes<100000 || limitBytes>10000000000L)throw new Exception("Лимит: от 0,1 до 10000 МБ.");
         if(audioTracks < -1 || audioTracks>64)throw new Exception("Поддерживается до 64 звуковых дорожек.");
+        if(!new[]{64,96,128,192,256,320}.Contains(audioBitrate))throw new ArgumentException("Выберите битрейт звука от 64 до 320 кбит/с.");
         var p=new Plan
         {
-            Duration=end-start,Strict=strict,Audio=(audioTracks>=0?audioTracks:i.Audio.Count>0?1:0)*96,Crf=crf,LimitBytes=limitBytes
+            Duration=end-start,Strict=strict,Audio=(audioTracks>=0?audioTracks:i.Audio.Count>0?1:0)*audioBitrate,AudioBitrate=audioBitrate,Crf=crf,LimitBytes=limitBytes
         }
         ;
         p.Video=strict?(int)Math.Min(200000,limitBytes*.95*8/p.Duration/1000)-p.Audio:bitrate;
@@ -231,7 +232,7 @@ class Engine
     }
     public static async Task Encode(string input,string output,Video info,Plan p,double start,double duration,int audio,CancellationToken ct,Action<string,double> progress,int mixAudio = -1,double gain=1,double mixGain=1,bool allAudio=false)
     {
-        if(allAudio && p.Audio!=info.Audio.Count*96)throw new ArgumentException("Бюджет размера должен учитывать все звуковые дорожки.");
+        if(allAudio && p.Audio!=info.Audio.Count*p.AudioBitrate)throw new ArgumentException("Бюджет размера должен учитывать все звуковые дорожки.");
         string audioMap=allAudio?(info.Audio.Count>0?" -map 0:a ":" -an "):AudioMap(info,audio,mixAudio,gain,mixGain);
         if(File.Exists(output)||Path.GetFullPath(input).Equals(Path.GetFullPath(output),StringComparison.OrdinalIgnoreCase))throw new Exception("Выберите новое имя файла.");
         string dir=Path.GetDirectoryName(output);
@@ -244,7 +245,7 @@ class Engine
             {
                 int br=(int)(p.Video*Math.Pow(.92,attempt));
                 string common="-hide_banner -y -ss "+N(start)+" -i "+Q(input)+" -t "+N(duration)+" -map 0:v:0 -vf "+Q(p.Filter)+" -c:v libx264 -preset slow -pix_fmt yuv420p ";
-                string a=audioMap+(allAudio?(info.Audio.Count>0?" -c:a aac -b:a 96k -ac 2 ":""):(audio<0?"":" -c:a aac -b:a "+p.Audio+"k -ac 2 "));
+                string a=audioMap+(info.Audio.Count>0&&(allAudio||audio>=0)?" -c:a aac -b:a "+p.AudioBitrate+"k -ac 2 ":"");
                 if(p.Strict)
                 {
                     await Run("ffmpeg.exe",common+" -b:v "+br+"k -pass 1 -passlogfile "+Q(pass)+" -an -progress pipe:1 -f null NUL",ct,v=>progress("Проход 1 из 2",v),duration);

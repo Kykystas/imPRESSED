@@ -7,6 +7,7 @@ class Preferences
     public bool Muted;
     public double LimitMB=20;
     public string Language="ru";
+    public int AudioBitrate=96;
     public static string PathName = Environment.GetEnvironmentVariable("VC_SETTINGS_PATH") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VideoCompressor", "settings.txt");
 
     static int Index(string[] lines, int line, int count, int fallback)
@@ -31,6 +32,8 @@ class Preferences
             double limit;
             if(lines.Length>7 && Double.TryParse(lines[7],System.Globalization.NumberStyles.Float,System.Globalization.CultureInfo.InvariantCulture,out limit) && TimeText.Finite(limit) && limit>=.1 && limit<=10000)p.LimitMB=limit;
             if(lines.Length>8 && lines[8]=="en")p.Language="en";
+            int audio;
+            if(lines.Length>9&&Int32.TryParse(lines[9],out audio)&&Array.IndexOf(new[]{64,96,128,192,256,320},audio)>=0)p.AudioBitrate=audio;
         }
         catch (IOException) { }
         catch (UnauthorizedAccessException) { }
@@ -41,7 +44,7 @@ class Preferences
     {
         Directory.CreateDirectory(Path.GetDirectoryName(PathName));
         string tmp = PathName + "." + Guid.NewGuid() + ".tmp";
-        File.WriteAllLines(tmp, new[] {Folder, Mode.ToString(), Quality.ToString(), Resolution.ToString(), Fps.ToString(), Bitrate.ToString(), Muted ? "1" : "0",LimitMB.ToString(System.Globalization.CultureInfo.InvariantCulture),Language});
+        File.WriteAllLines(tmp, new[] {Folder, Mode.ToString(), Quality.ToString(), Resolution.ToString(), Fps.ToString(), Bitrate.ToString(), Muted ? "1" : "0",LimitMB.ToString(System.Globalization.CultureInfo.InvariantCulture),Language,AudioBitrate.ToString()});
         if (File.Exists(PathName)) File.Replace(tmp, PathName, null); else File.Move(tmp, PathName);
     }
 }

@@ -1,4 +1,9 @@
-# Changelog
+﻿# Changelog
+
+## 1.0.1
+
+- Added AAC audio bitrate selection for single videos and the folder queue.
+- Kept Home / End key names in the Russian interface.
 
 ## 1.0.0
 

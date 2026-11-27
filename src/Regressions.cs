@@ -64,8 +64,10 @@ class Regressions
         var prefs = Preferences.Read(settings);
         Assert(prefs.Mode == 1 && prefs.Quality == 1 && prefs.Resolution == 0 && prefs.Fps == 0 && prefs.Bitrate == 0, "corrupt preferences bounded");
         Assert(prefs.Language=="ru","legacy settings default to Russian");
+        Assert(prefs.AudioBitrate==96,"legacy settings retain 96 kbps audio");
         string oldSettingsPath=Preferences.PathName;Preferences.PathName=Path.Combine(folder,"language-settings.txt");
-        try{prefs.Language="en";prefs.Save();Assert(Preferences.Read(Preferences.PathName).Language=="en","English language preference persists");
+        try{prefs.Language="en";prefs.AudioBitrate=192;prefs.Save();Assert(Preferences.Read(Preferences.PathName).Language=="en","English language preference persists");
+            Assert(Preferences.Read(Preferences.PathName).AudioBitrate==192,"audio compression preference persists");
             prefs.Language="invalid";prefs.Save();Assert(Preferences.Read(Preferences.PathName).Language=="ru","unsupported language falls back to Russian");}
         finally{Preferences.PathName=oldSettingsPath;}
 
@@ -73,6 +75,17 @@ class Regressions
         await Engine.Run("ffmpeg.exe", "-v error -y -f lavfi -i testsrc2=size=640x360:rate=30:duration=3 -f lavfi -i sine=frequency=440:duration=3 -f lavfi -i sine=frequency=880:duration=3 -map 0:v -map 1:a -map 2:a -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac " + Engine.Q(source), CancellationToken.None);
         var dual = await Engine.Probe(source, CancellationToken.None);
         Assert(dual.Audio.Count == 2, "distinct audio fixture");
+        var lowAudio=Engine.Make(dual,0,dual.Duration,true,0,0,24,0,200000,1,64);
+        var highAudio=Engine.Make(dual,0,dual.Duration,true,0,0,24,0,200000,1,256);
+        Assert(lowAudio.Audio==64&&highAudio.Audio==256&&lowAudio.Video-highAudio.Video==192,"audio bitrate is deducted from strict video budget");
+        Reject(()=>Engine.Make(dual,0,dual.Duration,true,0,0,24,0,200000,1,0),"invalid audio bitrate rejected");
+        string lowOutput=Path.Combine(folder,"audio-64.mp4"),highOutput=Path.Combine(folder,"audio-256.mp4");
+        await Engine.Encode(source,lowOutput,dual,lowAudio,0,dual.Duration,dual.Audio[0],CancellationToken.None,(s,v)=>{});
+        await Engine.Encode(source,highOutput,dual,highAudio,0,dual.Duration,dual.Audio[0],CancellationToken.None,(s,v)=>{});
+        double lowRate=Double.Parse((await Engine.Run("ffprobe.exe","-v error -select_streams a:0 -show_entries stream=bit_rate -of csv=p=0 "+Engine.Q(lowOutput),CancellationToken.None)).Trim(),System.Globalization.CultureInfo.InvariantCulture);
+        double highRate=Double.Parse((await Engine.Run("ffprobe.exe","-v error -select_streams a:0 -show_entries stream=bit_rate -of csv=p=0 "+Engine.Q(highOutput),CancellationToken.None)).Trim(),System.Globalization.CultureInfo.InvariantCulture);
+        Assert(lowRate<100000&&highRate>lowRate*1.3,"real AAC export applies selected audio bitrate");
+        Assert(new FileInfo(lowOutput).Length<200000&&new FileInfo(highOutput).Length<200000,"custom audio bitrate retains strict size limit");
         var service = new PreviewService();
         try
         {

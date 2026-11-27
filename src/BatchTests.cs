@@ -48,6 +48,11 @@ class BatchTests
             var info=await Engine.Probe(row.Target,CancellationToken.None);
             Assert(row.Completed&&info.Audio.Count==(audio==BatchAudio.None?0:1),"batch audio mode "+audio);
         }
+        var customAudio=new BatchItem(a);
+        await BatchService.Run(new[]{customAudio},new BatchOptions{Folder=folder,LimitBytes=200000,AudioBitrate=64},CancellationToken.None,null);
+        string rates=await Engine.Run("ffprobe.exe","-v error -select_streams a -show_entries stream=bit_rate -of csv=p=0 "+Engine.Q(customAudio.Target),CancellationToken.None);
+        Assert(customAudio.Completed&&rates.Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries).All(x=>Int32.Parse(x)<100000),"batch applies selected bitrate independently to every audio track");
+        Assert((await Engine.Probe(customAudio.Target,CancellationToken.None)).Audio.Count==2&&new FileInfo(customAudio.Target).Length<200000,"custom batch audio preserves tracks and size budget");
         var cancelRows=new[]{new BatchItem(a),new BatchItem(b)};
         using(var cancel=new CancellationTokenSource())
         {

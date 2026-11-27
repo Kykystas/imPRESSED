@@ -243,12 +243,12 @@ partial class PlayerWindow : Window
         if (!Int32.TryParse(bitrateBox.Text, out br) || br < 0 || br > 200000) throw new Exception("Битрейт: целое число от 0 до 200000.");
         return Engine.Make(video.Info, video.Start, video.End, mode.SelectedIndex == 1,
             new[] { 0, 1440, 1080, 720, 480, 360, 240 }[resolution.SelectedIndex],
-            new[] { 0, 60, 30, 24 }[fps.SelectedIndex], new[] { 20, 24, 28 }[quality.SelectedIndex], br,mode.SelectedIndex==1?LimitBytes:20000000);
+            new[] { 0, 60, 30, 24 }[fps.SelectedIndex], new[] { 20, 24, 28 }[quality.SelectedIndex], br,mode.SelectedIndex==1?LimitBytes:20000000,SelectedAudio<0?0:1,SelectedAudioBitrate);
     }
     string PreviewKey()
     {
         var p = Plan();
-        return PreviewService.Hash(PreviewService.Identity(video.Source) + "|" + Engine.N(video.Start) + "|" + Engine.N(video.End) + "|" + p.Filter + "|" + p.Video + "|" + p.Crf + "|" + p.Strict + "|" + p.LimitBytes + "|" + SelectedAudio + "|mix=" + SelectedMixAudio+"|"+Engine.N(Gain)+"|"+Engine.N(MixGain));
+        return PreviewService.Hash(PreviewService.Identity(video.Source) + "|" + Engine.N(video.Start) + "|" + Engine.N(video.End) + "|" + p.Filter + "|" + p.Video + "|" + p.Audio + "|" + p.Crf + "|" + p.Strict + "|" + p.LimitBytes + "|" + SelectedAudio + "|mix=" + SelectedMixAudio+"|"+Engine.N(Gain)+"|"+Engine.N(MixGain));
     }
     void SettingsChanged() { if (video != null) { InvalidateSample(); Validate(); } UpdateControls(); }
     void InvalidateSample()
@@ -429,7 +429,7 @@ partial class PlayerWindow : Window
         openResultButton.Visibility = folderButton.Visibility = result == null ? Visibility.Collapsed : Visibility.Visible;
         settings.IsEnabled = true;
         // Cancel must remain operable while settings are locked for an operation.
-        foreach (var c in new Control[] { mode, quality, resolution, fps, audio, bitrateBox }) c.IsEnabled = !busy && !loading;
+        foreach (var c in new Control[] { mode, quality, resolution, fps, audio, bitrateBox, audioBitrate }) c.IsEnabled = !busy && !loading;
         quality.IsEnabled = resolution.IsEnabled = fps.IsEnabled = !busy && !loading && mode.SelectedIndex == 0;
         startBox.IsEnabled = endBox.IsEnabled = timeline.IsEnabled = !busy && !loading && video != null;
         playButton.IsEnabled = originalButton.IsEnabled = video != null && !loading;
@@ -629,6 +629,7 @@ partial class PlayerWindow : Window
         int br; if (Int32.TryParse(bitrateBox.Text, out br) && br >= 0 && br <= 200000) preferences.Bitrate = br;
         preferences.Muted = player.IsMuted;
         preferences.Language=L.English?"en":"ru";
+        preferences.AudioBitrate=SelectedAudioBitrate;
         try{preferences.LimitMB=LimitBytes/1000000.0;}catch{}
         try { preferences.Save(); } catch (Exception ex) { Message("Не удалось сохранить настройки: " + ex.Message); }
     }

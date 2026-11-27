@@ -15,6 +15,7 @@ class LocalizationTests
                 int tab=line.IndexOf('\t');if(tab<=0)continue;string ru=line.Substring(0,tab),en=line.Substring(tab+1);
                 if(L.Translate(ru,true)!=en)throw new Exception("English mismatch: "+ru+" -> "+L.Translate(ru,true));
                 if(L.Translate(en,false)!=ru)throw new Exception("Russian mismatch: "+en+" -> "+L.Translate(en,false));rows++;
+                if(L.Translate(ru,false)!=ru)throw new Exception("Russian text changed in Russian mode: "+ru);
             }
             Assert(rows>180,"translation catalog round-trips all "+rows+" entries");
         }
@@ -29,6 +30,8 @@ class LocalizationTests
         Assert(L.Translate("Лимит размера",true)=="Size limit","size label is translated");
         Assert(L.Translate("imPRESSED",false)=="imPRESSED","application brand remains unchanged");
         Assert(L.Translate("Язык / Language",true)=="Язык / Language","language selector remains bilingual");
+        string hint="Пробел: пауза · ← →: 1 с · Shift + ← →: 5 с · Home / End: края";
+        Assert(L.Translate(hint,false)==hint&&L.Translate(L.Translate(hint,true),false)==hint,"Home and End key names survive Russian mode and round-trip");
         Console.WriteLine("Localization checks passed: "+count);
     }
 }

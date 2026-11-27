@@ -19,6 +19,9 @@ partial class PlayerWindow
     readonly TextBlock firstLevel=Text("100%"),secondLevel=Text("100%"),firstName=Text("Первая дорожка",12),secondName=Text("Вторая дорожка",12);
     readonly StackPanel soundPage=new StackPanel();
     readonly ContentControl optionsPage=new ContentControl();
+    readonly ComboBox audioBitrate=new ComboBox();
+    static readonly int[] AudioRates={64,96,128,192,256,320};
+    int SelectedAudioBitrate {get{return AudioRates[Math.Max(0,audioBitrate.SelectedIndex)];}}
     Button videoTab,soundTab,listenFirst,listenSecond,listenAll,peakButton,fastButton,chooseFolder;
     FrameworkElement limitField,secondGainRow,qualityField,resolutionField;
     CancellationTokenSource levelJob,peakJob;
@@ -75,7 +78,10 @@ partial class PlayerWindow
         settings.Children.Add(new Expander{Header="Дополнительно",Content=advanced,Margin=new Thickness(0,12,0,0)});
         propertyText.Foreground=AppTheme.Muted;settings.Children.Add(new Expander{Header="Свойства файла",Content=propertyText});
 
-        var soundTitle=Text("Звуковые дорожки",18);soundTitle.FontWeight=FontWeights.SemiBold;soundPage.Children.Add(soundTitle);
+        AddCombo(soundPage,"Сжатие звука · AAC",audioBitrate,"AudioBitrate",Array.ConvertAll(AudioRates,x=>x+" кбит/с"),Array.IndexOf(AudioRates,preferences.AudioBitrate));
+        var bitrateNote=Text("Меньше битрейт — меньше размер. В режиме лимита размер делится между видео и звуком.",11);bitrateNote.Foreground=AppTheme.Muted;soundPage.Children.Add(bitrateNote);
+        audioBitrate.SelectionChanged+=(s,e)=>{if(!sync){SettingsChanged();SaveSettings();}};
+        var soundTitle=Text("Звуковые дорожки",18);soundTitle.Margin=new Thickness(0,12,0,0);soundTitle.FontWeight=FontWeights.SemiBold;soundPage.Children.Add(soundTitle);
         Id(audio,"AudioTrack");AutomationProperties.SetName(audio,"Звуковые дорожки");audio.Margin=new Thickness(0,12,0,14);soundPage.Children.Add(audio);
         soundPage.Children.Add(GainRow(firstName,gainFirst,firstLevel,"VolumeFirst"));
         secondGainRow=GainRow(secondName,gainSecond,secondLevel,"VolumeSecond");soundPage.Children.Add(secondGainRow);

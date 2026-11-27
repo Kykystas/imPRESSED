@@ -56,6 +56,7 @@ static class L
     }
     static string TranslatePlain(string text,bool english)
     {
+        if(!english&&forward.Any(x=>x.Key==text))return text;
         // Match original spans once so a long translated phrase is not translated again as fragments.
         var pairs=english?forward:backward;
         if(!pairs.Any(x=>text.Contains(x.Key)))return text;

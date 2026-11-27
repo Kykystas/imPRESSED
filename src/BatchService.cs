@@ -13,6 +13,7 @@ class BatchOptions
     public long LimitBytes=20000000;
     public string Folder;
     public BatchAudio Audio=BatchAudio.All;
+    public int AudioBitrate=96;
     public string Suffix="_сжато";
 }
 class BatchSelection
@@ -98,7 +99,7 @@ static class BatchService
                 bool all=options.Audio==BatchAudio.All;
                 int audio=options.Audio==BatchAudio.None||info.Audio.Count==0?-1:info.Audio[0];
                 int mix=options.Audio==BatchAudio.MixFirstTwo&&info.Audio.Count>1?info.Audio[1]:-1;
-                var plan=Engine.Make(info,0,info.Duration,true,0,0,24,0,options.LimitBytes,all?info.Audio.Count:audio<0?0:1);
+                var plan=Engine.Make(info,0,info.Duration,true,0,0,24,0,options.LimitBytes,all?info.Audio.Count:audio<0?0:1,options.AudioBitrate);
                 string stem=Path.GetFileNameWithoutExtension(item.Source)+options.Suffix,target=Path.Combine(folder,stem+".mp4");int suffix=2;
                 while(File.Exists(target)||reserved.Contains(target))target=Path.Combine(folder,stem+"_"+(suffix++)+".mp4");
                 reserved.Add(target);item.Target=target;double current=0;int index=i;
