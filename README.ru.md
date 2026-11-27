@@ -23,4 +23,3 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1
 
 MIT © 2026 Kykystas. У FFmpeg отдельная [лицензия](THIRD-PARTY-NOTICES.md).
 
-Vibecoded by Kykystas
